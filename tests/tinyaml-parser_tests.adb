@@ -37,6 +37,9 @@ package body Tinyaml.Parser_Tests is
       Register_Routine
         (T, Test_Parse_Document'Access,
          "Parse_Document with automatic memory management");
+      Register_Routine
+        (T, Test_Malformed_Trailing_Key_Rejected'Access,
+         "Malformed trailing key rejected after nested mapping");
       Register_Routine (T, Test_Free_Node'Access, "Free_Node deallocates tree");
    end Register_Tests;
 
@@ -234,6 +237,27 @@ package body Tinyaml.Parser_Tests is
             "port should be '5432'");
       end;
    end Test_Parse_Document;
+
+   procedure Test_Malformed_Trailing_Key_Rejected
+     (T : in out Test_Case'Class)
+   is
+      pragma Unreferenced (T);
+      Input : constant String :=
+        "bus:" & ASCII.LF &
+        "  host: localhost" & ASCII.LF &
+        "broken trailing key";
+   begin
+      declare
+         Doc : constant Document := Tinyaml.Parser.Parse_Document (Input);
+         pragma Unreferenced (Doc);
+      begin
+         null;
+      end;
+      Assert (False, "Parse_Document returned instead of raising Parse_Error");
+   exception
+      when Tinyaml.Parse_Error =>
+         return;
+   end Test_Malformed_Trailing_Key_Rejected;
 
    procedure Test_Free_Node (T : in out Test_Case'Class) is
       pragma Unreferenced (T);

@@ -23,6 +23,8 @@ private
    procedure Test_Navigate_Path (T : in out Test_Case'Class);
    procedure Test_Get_String (T : in out Test_Case'Class);
    procedure Test_Parse_Document (T : in out Test_Case'Class);
+   procedure Test_Malformed_Trailing_Key_Rejected
+     (T : in out Test_Case'Class);
    procedure Test_Free_Node (T : in out Test_Case'Class);
 
 end Tinyaml.Parser_Tests;

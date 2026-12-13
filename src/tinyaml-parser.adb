@@ -241,7 +241,7 @@ package body Tinyaml.Parser is
       Start_Span  : Source_Span) return Node_Access
    is
       pragma Unreferenced (Start_Span);
-      Result : constant Node_Access := Map.Create (No_Span);
+      Result : Node_Access := Map.Create (No_Span);
       T      : Token;
    begin
       Map_Node (Result.all).Insert (To_String (First_Key), First_Value);
@@ -255,18 +255,24 @@ package body Tinyaml.Parser is
             Next_T    : Token;
          begin
             Next_Token (L, Key_Token);
-            Peek_Token (L, Next_T);
+            Next_Token (L, Next_T);
+            if Next_T.Kind /= Token_Colon then
+               raise Parse_Error
+                 with
+                   "Expected ':' after mapping key at "
+                   & Image (Key_Token.Span.First);
+            end if;
 
-            --  Must be followed by colon for it to be a mapping key
-            exit when Next_T.Kind /= Token_Colon;
-
-            Next_Token (L, Next_T);  --  Consume colon
             Map_Node (Result.all).Insert
               (To_String (Key_Token.Value), Parse_Value_After_Colon (L));
          end;
       end loop;
 
       return Result;
+   exception
+      when Parse_Error =>
+         Free_Node (Result);
+         raise;
    end Parse_Block_Mapping;
 
    function Parse_Block_Sequence

@@ -14,6 +14,11 @@ All notable changes to this project will be documented in this file. The format 
 
 - Instead of a homegrown test suite, we now use AUnit.
 
+### Fixed
+
+- Reject block mapping keys without a colon instead of returning a partial
+  document ([#4](https://github.com/geewiz/tinyaml_ada/issues/4)).
+
 ## [0.2.0] - 2025-12-29
 
 ### Changed
