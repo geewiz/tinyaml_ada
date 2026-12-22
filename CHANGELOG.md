@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-22
+
 ### Changed
 
 - Instead of a homegrown test suite, we now use AUnit.
